@@ -1,0 +1,69 @@
+.aat-admin-wrap { max-width: 1200px; }
+.aat-admin-header {
+	background: linear-gradient(135deg, #282828 0%, #3d3d3d 100%);
+	color: #fff;
+	padding: 30px 24px;
+	border-radius: 12px;
+	margin: 20px 0 24px;
+}
+.aat-admin-header h1 { color: #fff; margin: 0 0 8px; font-size: 24px; }
+.aat-admin-header p { margin: 0; opacity: 0.8; }
+
+.aat-admin-stats {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+.aat-admin-stat-card {
+	background: #fff;
+	border: 1px solid #e0e0e0;
+	border-radius: 12px;
+	padding: 24px;
+	text-align: center;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.aat-admin-stat-card.accent { border-color: #F5853B; border-width: 2px; }
+.aat-admin-stat-num { display: block; font-size: 36px; font-weight: 800; color: #F5853B; line-height: 1; margin-bottom: 8px; }
+.aat-admin-stat-label { display: block; font-size: 13px; color: #666; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.aat-admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.aat-admin-panel {
+	background: #fff;
+	border: 1px solid #e0e0e0;
+	border-radius: 12px;
+	padding: 24px;
+}
+
+.aat-admin-panel h2 { margin-top: 0; font-size: 18px; border-bottom: 2px solid #F5853B; padding-bottom: 12px; }
+
+.aat-quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.aat-quick-btn {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 16px;
+	background: #f8f9fa;
+	border-radius: 8px;
+	text-decoration: none;
+	color: #282828;
+	font-weight: 500;
+	transition: all 0.2s;
+}
+.aat-quick-btn:hover { background: #F5853B; color: #fff; }
+.aat-quick-btn .dashicons { color: #F5853B; }
+.aat-quick-btn:hover .dashicons { color: #fff; }
+
+.aat-status { padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+.aat-status-pending { background: #fff3cd; color: #856404; }
+.aat-status-approved { background: #cce5ff; color: #004085; }
+.aat-status-completed { background: #d4edda; color: #155724; }
+
+@media (max-width: 960px) {
+	.aat-admin-stats, .aat-admin-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+	.aat-admin-stats, .aat-admin-grid, .aat-quick-actions { grid-template-columns: 1fr; }
+}

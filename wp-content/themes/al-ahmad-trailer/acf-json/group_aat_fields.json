@@ -1,0 +1,43 @@
+[
+    {
+        "key": "group_aat_vehicle",
+        "title": "Vehicle Details",
+        "fields": [
+            {"key": "field_aat_short_desc", "label": "Short Description", "name": "aat_short_description", "type": "textarea"},
+            {"key": "field_aat_capacity", "label": "Capacity", "name": "aat_capacity", "type": "text"},
+            {"key": "field_aat_length", "label": "Length", "name": "aat_length", "type": "text"},
+            {"key": "field_aat_width", "label": "Width", "name": "aat_width", "type": "text"},
+            {"key": "field_aat_height", "label": "Height", "name": "aat_height", "type": "text"},
+            {"key": "field_aat_weight", "label": "Weight", "name": "aat_weight", "type": "text"},
+            {"key": "field_aat_daily", "label": "Daily Price (AED)", "name": "aat_daily_price", "type": "number"},
+            {"key": "field_aat_weekly", "label": "Weekly Price (AED)", "name": "aat_weekly_price", "type": "number"},
+            {"key": "field_aat_monthly", "label": "Monthly Price (AED)", "name": "aat_monthly_price", "type": "number"},
+            {"key": "field_aat_availability", "label": "Availability", "name": "aat_availability", "type": "select", "choices": {"available": "Available", "booked": "Booked", "maintenance": "Under Maintenance"}},
+            {"key": "field_aat_features", "label": "Features", "name": "aat_features", "type": "textarea"},
+            {"key": "field_aat_specs", "label": "Specifications", "name": "aat_specifications", "type": "wysiwyg"},
+            {"key": "field_aat_gallery", "label": "Gallery", "name": "aat_gallery", "type": "gallery"},
+            {"key": "field_aat_seo_title", "label": "Meta Title", "name": "aat_meta_title", "type": "text"},
+            {"key": "field_aat_seo_desc", "label": "Meta Description", "name": "aat_meta_description", "type": "textarea"},
+            {"key": "field_aat_seo_keys", "label": "SEO Keywords", "name": "aat_seo_keywords", "type": "text"}
+        ],
+        "location": [[[{"param": "post_type", "operator": "==", "value": "aat_vehicle"}]]],
+        "active": true
+    },
+    {
+        "key": "group_aat_service",
+        "title": "Service Details",
+        "fields": [
+            {"key": "field_aat_svc_short", "label": "Short Description", "name": "aat_short_description", "type": "textarea"},
+            {"key": "field_aat_svc_benefits", "label": "Benefits", "name": "aat_benefits", "type": "wysiwyg"},
+            {"key": "field_aat_svc_process", "label": "Process", "name": "aat_process", "type": "wysiwyg"},
+            {"key": "field_aat_svc_area", "label": "Service Area", "name": "aat_service_area", "type": "textarea"},
+            {"key": "field_aat_svc_gallery", "label": "Gallery", "name": "aat_gallery", "type": "gallery"},
+            {"key": "field_aat_svc_icon", "label": "Icon Class", "name": "aat_icon", "type": "text"},
+            {"key": "field_aat_svc_seo_title", "label": "Meta Title", "name": "aat_meta_title", "type": "text"},
+            {"key": "field_aat_svc_seo_desc", "label": "Meta Description", "name": "aat_meta_description", "type": "textarea"},
+            {"key": "field_aat_svc_seo_keys", "label": "SEO Keywords", "name": "aat_seo_keywords", "type": "text"}
+        ],
+        "location": [[[{"param": "post_type", "operator": "==", "value": "aat_service"}]]],
+        "active": true
+    }
+]

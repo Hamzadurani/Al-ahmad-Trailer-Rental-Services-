@@ -1,0 +1,299 @@
+/**
+ * Premium Our Services section – icon cards, no images.
+ */
+
+.aat-services-pro {
+	position: relative;
+	overflow: hidden;
+	background: linear-gradient(180deg, #f4f6f9 0%, #eef1f5 100%);
+	padding: clamp(80px, 9vw, 120px) 0;
+}
+
+.aat-services-pro-bg {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.aat-services-pro-orb {
+	position: absolute;
+	top: -80px;
+	right: -100px;
+	width: 420px;
+	height: 420px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(245, 133, 59, 0.12) 0%, transparent 70%);
+	filter: blur(10px);
+}
+
+.aat-services-pro-mesh {
+	position: absolute;
+	inset: 0;
+	opacity: 0.35;
+	background-image:
+		radial-gradient(circle at 1px 1px, rgba(40, 40, 40, 0.04) 1px, transparent 0);
+	background-size: 30px 30px;
+	mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 88%);
+}
+
+.aat-services-pro .aat-container {
+	position: relative;
+	z-index: 1;
+}
+
+.aat-services-pro-top {
+	max-width: 720px;
+	margin-bottom: 48px;
+}
+
+.aat-services-pro-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 16px;
+	padding: 6px 14px 6px 8px;
+	border-radius: 999px;
+	background: var(--aat-white);
+	border: 1px solid var(--aat-gray-100);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--aat-primary);
+	box-shadow: 0 2px 12px rgba(40, 40, 40, 0.04);
+}
+
+.aat-services-pro-tag::before {
+	content: '';
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--aat-primary);
+	box-shadow: 0 0 0 4px rgba(245, 133, 59, 0.18);
+}
+
+.aat-services-pro-title-dark,
+.aat-services-pro-title-accent {
+	display: block;
+	font-family: var(--aat-font-heading);
+	font-size: clamp(2rem, 4.2vw, 3.1rem);
+	font-weight: 800;
+	line-height: 1.06;
+	letter-spacing: -0.035em;
+}
+
+.aat-services-pro-title-dark {
+	color: var(--aat-secondary);
+}
+
+.aat-services-pro-title-accent {
+	background: linear-gradient(135deg, var(--aat-primary) 0%, #e06a20 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.aat-services-pro-lead {
+	margin: 16px 0 0;
+	font-size: 16px;
+	line-height: 1.8;
+	color: var(--aat-gray-600);
+}
+
+.aat-services-pro-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 22px;
+}
+
+.aat-services-pro-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+	padding: 28px 24px 22px;
+	background: var(--aat-white);
+	border: 1px solid rgba(40, 40, 40, 0.06);
+	border-radius: 18px;
+	overflow: hidden;
+	text-decoration: none;
+	color: inherit;
+	box-shadow: 0 6px 28px rgba(40, 40, 40, 0.05);
+	transition:
+		transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.45s ease,
+		border-color 0.35s ease;
+}
+
+.aat-services-pro-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: linear-gradient(90deg, var(--aat-primary), #ffb86a);
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aat-services-pro-card:hover {
+	transform: translateY(-8px);
+	border-color: rgba(245, 133, 59, 0.22);
+	box-shadow: 0 22px 50px rgba(40, 40, 40, 0.1);
+}
+
+.aat-services-pro-card:hover::before {
+	transform: scaleX(1);
+}
+
+.aat-services-pro-num {
+	position: absolute;
+	top: 16px;
+	right: 18px;
+	font-family: var(--aat-font-heading);
+	font-size: 2rem;
+	font-weight: 800;
+	line-height: 1;
+	color: rgba(40, 40, 40, 0.05);
+	transition: color 0.35s ease;
+}
+
+.aat-services-pro-card:hover .aat-services-pro-num {
+	color: rgba(245, 133, 59, 0.12);
+}
+
+.aat-services-pro-icon {
+	position: relative;
+	z-index: 1;
+	width: 54px;
+	height: 54px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 18px;
+	border-radius: 14px;
+	background: linear-gradient(145deg, rgba(245, 133, 59, 0.14) 0%, rgba(245, 133, 59, 0.06) 100%);
+	color: var(--aat-primary);
+	transition: transform 0.4s ease, background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.aat-services-pro-card:hover .aat-services-pro-icon {
+	transform: scale(1.08);
+	background: linear-gradient(135deg, var(--aat-primary) 0%, var(--aat-primary-dark) 100%);
+	color: var(--aat-white);
+	box-shadow: 0 10px 24px rgba(245, 133, 59, 0.32);
+}
+
+.aat-services-pro-card h3 {
+	position: relative;
+	z-index: 1;
+	margin: 0 0 10px;
+	padding-right: 36px;
+	font-family: var(--aat-font-heading);
+	font-size: 1.05rem;
+	font-weight: 700;
+	color: var(--aat-secondary);
+	line-height: 1.35;
+	transition: color 0.3s ease;
+}
+
+.aat-services-pro-card:hover h3 {
+	color: var(--aat-primary-dark);
+}
+
+.aat-services-pro-card p {
+	position: relative;
+	z-index: 1;
+	margin: 0 0 18px;
+	flex: 1;
+	font-size: 14px;
+	line-height: 1.7;
+	color: var(--aat-gray-600);
+}
+
+.aat-services-pro-link {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: auto;
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--aat-primary);
+	transition: gap 0.3s ease;
+}
+
+.aat-services-pro-card:hover .aat-services-pro-link {
+	gap: 10px;
+}
+
+.aat-services-pro-link .aat-icon {
+	transition: transform 0.3s ease;
+}
+
+.aat-services-pro-card:hover .aat-services-pro-link .aat-icon {
+	transform: translateX(3px);
+}
+
+.aat-services-pro-shine {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.5) 50%, transparent 60%);
+	transform: translateX(-120%);
+	transition: transform 0.75s ease;
+	pointer-events: none;
+}
+
+.aat-services-pro-card:hover .aat-services-pro-shine {
+	transform: translateX(120%);
+}
+
+.aat-services-pro-cta {
+	margin-top: 44px;
+	text-align: center;
+}
+
+.aat-services-pro-cta .aat-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.aat-services-pro-cta .aat-btn .aat-icon {
+	transition: transform 0.25s ease;
+}
+
+.aat-services-pro-cta .aat-btn:hover .aat-icon {
+	transform: translateX(3px);
+}
+
+@media (max-width: 1100px) {
+	.aat-services-pro-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	.aat-services-pro-grid {
+		grid-template-columns: 1fr;
+		max-width: 420px;
+		margin: 0 auto;
+	}
+
+	.aat-services-pro-card:hover {
+		transform: translateY(-4px);
+	}
+}
+
+@media (hover: none) {
+	.aat-services-pro-card:hover {
+		transform: none;
+	}
+
+	.aat-services-pro-card:hover .aat-services-pro-icon {
+		transform: none;
+	}
+}

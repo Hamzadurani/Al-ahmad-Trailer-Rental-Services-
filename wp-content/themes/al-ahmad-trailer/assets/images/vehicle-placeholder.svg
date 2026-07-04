@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#e9ecef"/>
+  <rect x="100" y="200" width="600" height="120" rx="8" fill="#F5853B" opacity="0.85"/>
+  <rect x="120" y="180" width="560" height="20" fill="#555"/>
+  <circle cx="220" cy="380" r="40" fill="#282828"/>
+  <circle cx="580" cy="380" r="40" fill="#282828"/>
+  <text x="400" y="260" text-anchor="middle" fill="#fff" font-family="Arial" font-size="24" font-weight="bold">FLEET VEHICLE</text>
+</svg>

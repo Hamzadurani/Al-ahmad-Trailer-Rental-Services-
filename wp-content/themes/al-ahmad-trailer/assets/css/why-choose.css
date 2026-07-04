@@ -1,0 +1,310 @@
+/**
+ * Premium Why Choose Us section.
+ */
+
+.aat-why-pro {
+	position: relative;
+	overflow: hidden;
+	background: var(--aat-white);
+	padding: clamp(80px, 9vw, 120px) 0;
+}
+
+.aat-why-pro-bg {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.aat-why-pro-orb {
+	position: absolute;
+	top: 50%;
+	left: -120px;
+	transform: translateY(-50%);
+	width: 360px;
+	height: 360px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(245, 133, 59, 0.1) 0%, transparent 70%);
+	filter: blur(8px);
+}
+
+.aat-why-pro-lines {
+	position: absolute;
+	inset: 0;
+	opacity: 0.4;
+	background-image:
+		linear-gradient(90deg, rgba(40, 40, 40, 0.03) 1px, transparent 1px),
+		linear-gradient(rgba(40, 40, 40, 0.03) 1px, transparent 1px);
+	background-size: 72px 72px;
+	mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, transparent 85%);
+}
+
+.aat-why-pro .aat-container {
+	position: relative;
+	z-index: 1;
+}
+
+.aat-why-pro-top {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+	gap: 48px 64px;
+	align-items: end;
+	margin-bottom: 52px;
+}
+
+.aat-why-pro-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 16px;
+	padding: 6px 14px 6px 8px;
+	border-radius: 999px;
+	background: var(--aat-gray-50);
+	border: 1px solid var(--aat-gray-100);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--aat-primary);
+}
+
+.aat-why-pro-tag::before {
+	content: '';
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--aat-primary);
+	box-shadow: 0 0 0 4px rgba(245, 133, 59, 0.18);
+}
+
+.aat-why-pro-title-dark,
+.aat-why-pro-title-accent {
+	display: block;
+	font-family: var(--aat-font-heading);
+	font-size: clamp(2rem, 4.2vw, 3.2rem);
+	font-weight: 800;
+	line-height: 1.06;
+	letter-spacing: -0.035em;
+}
+
+.aat-why-pro-title-dark {
+	color: var(--aat-secondary);
+}
+
+.aat-why-pro-title-accent {
+	background: linear-gradient(135deg, var(--aat-primary) 0%, #e06a20 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.aat-why-pro-lead {
+	margin: 16px 0 0;
+	max-width: 520px;
+	font-size: 16px;
+	line-height: 1.8;
+	color: var(--aat-gray-600);
+}
+
+.aat-why-pro-highlights {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 14px;
+}
+
+.aat-why-pro-highlight {
+	padding: 22px 18px;
+	text-align: center;
+	background: linear-gradient(145deg, var(--aat-gray-50) 0%, var(--aat-white) 100%);
+	border: 1px solid var(--aat-gray-100);
+	border-radius: 16px;
+	box-shadow: 0 8px 28px rgba(40, 40, 40, 0.05);
+	transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.35s ease;
+}
+
+.aat-why-pro-highlight:hover {
+	transform: translateY(-4px);
+	border-color: rgba(245, 133, 59, 0.25);
+	box-shadow: 0 16px 40px rgba(245, 133, 59, 0.12);
+}
+
+.aat-why-pro-highlight strong {
+	display: block;
+	font-family: var(--aat-font-heading);
+	font-size: 1.65rem;
+	font-weight: 800;
+	color: var(--aat-secondary);
+	line-height: 1;
+	margin-bottom: 6px;
+}
+
+.aat-why-pro-highlight span {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--aat-gray-600);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.aat-why-pro-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+}
+
+.aat-why-pro-card {
+	position: relative;
+	padding: 32px 28px 28px;
+	background: var(--aat-white);
+	border: 1px solid var(--aat-gray-100);
+	border-radius: 20px;
+	overflow: hidden;
+	box-shadow: 0 6px 28px rgba(40, 40, 40, 0.05);
+	transition:
+		transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.45s ease,
+		border-color 0.35s ease;
+}
+
+.aat-why-pro-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: linear-gradient(90deg, var(--aat-primary), #ffb86a);
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aat-why-pro-card:hover {
+	transform: translateY(-10px);
+	border-color: rgba(245, 133, 59, 0.22);
+	box-shadow: 0 24px 56px rgba(40, 40, 40, 0.1);
+}
+
+.aat-why-pro-card:hover::before {
+	transform: scaleX(1);
+}
+
+.aat-why-pro-num {
+	position: absolute;
+	top: 18px;
+	right: 20px;
+	font-family: var(--aat-font-heading);
+	font-size: 2.5rem;
+	font-weight: 800;
+	line-height: 1;
+	color: rgba(40, 40, 40, 0.05);
+	transition: color 0.35s ease, transform 0.35s ease;
+}
+
+.aat-why-pro-card:hover .aat-why-pro-num {
+	color: rgba(245, 133, 59, 0.12);
+	transform: scale(1.05);
+}
+
+.aat-why-pro-icon {
+	position: relative;
+	z-index: 1;
+	width: 58px;
+	height: 58px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 20px;
+	border-radius: 16px;
+	background: linear-gradient(145deg, rgba(245, 133, 59, 0.14) 0%, rgba(245, 133, 59, 0.06) 100%);
+	color: var(--aat-primary);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+	transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.aat-why-pro-card:hover .aat-why-pro-icon {
+	transform: scale(1.08) rotate(-3deg);
+	background: linear-gradient(135deg, var(--aat-primary) 0%, var(--aat-primary-dark) 100%);
+	color: var(--aat-white);
+	box-shadow: 0 12px 28px rgba(245, 133, 59, 0.35);
+}
+
+.aat-why-pro-card h3 {
+	position: relative;
+	z-index: 1;
+	margin: 0 0 10px;
+	font-family: var(--aat-font-heading);
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: var(--aat-secondary);
+	line-height: 1.3;
+	transition: color 0.3s ease;
+}
+
+.aat-why-pro-card:hover h3 {
+	color: var(--aat-primary-dark);
+}
+
+.aat-why-pro-card p {
+	position: relative;
+	z-index: 1;
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.75;
+	color: var(--aat-gray-600);
+}
+
+.aat-why-pro-shine {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%);
+	transform: translateX(-120%);
+	transition: transform 0.75s ease;
+	pointer-events: none;
+}
+
+.aat-why-pro-card:hover .aat-why-pro-shine {
+	transform: translateX(120%);
+}
+
+@media (max-width: 1100px) {
+	.aat-why-pro-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 900px) {
+	.aat-why-pro-top {
+		grid-template-columns: 1fr;
+		gap: 28px;
+	}
+
+	.aat-why-pro-lead {
+		max-width: none;
+	}
+}
+
+@media (max-width: 640px) {
+	.aat-why-pro-highlights {
+		grid-template-columns: 1fr;
+	}
+
+	.aat-why-pro-grid {
+		grid-template-columns: 1fr;
+		max-width: 420px;
+		margin: 0 auto;
+	}
+
+	.aat-why-pro-card:hover {
+		transform: translateY(-4px);
+	}
+}
+
+@media (hover: none) {
+	.aat-why-pro-card:hover {
+		transform: none;
+	}
+
+	.aat-why-pro-card:hover .aat-why-pro-icon {
+		transform: none;
+	}
+}

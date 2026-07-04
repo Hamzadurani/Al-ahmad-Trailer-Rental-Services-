@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <rect width="500" height="500" fill="#555" opacity="0.15"/>
+  <rect x="60" y="180" width="380" height="80" rx="6" fill="#555"/>
+  <circle cx="150" cy="340" r="28" fill="#282828"/>
+  <circle cx="350" cy="340" r="28" fill="#282828"/>
+  <text x="250" y="230" text-anchor="middle" fill="#555" font-family="Arial" font-size="18" font-weight="bold">Gallery 4</text>
+</svg>

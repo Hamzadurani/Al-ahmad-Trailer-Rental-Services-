@@ -1,0 +1,399 @@
+/**
+ * Premium Service Areas section.
+ */
+
+.aat-areas-pro {
+	position: relative;
+	overflow: hidden;
+	background: linear-gradient(180deg, #fafafa 0%, #ffffff 42%, #f6f6f6 100%);
+	padding: clamp(80px, 9vw, 120px) 0;
+}
+
+.aat-areas-pro-bg {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.aat-areas-pro-orb {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(90px);
+	opacity: 0.55;
+}
+
+.aat-areas-pro-orb-1 {
+	top: -80px;
+	left: -60px;
+	width: 360px;
+	height: 360px;
+	background: rgba(245, 133, 59, 0.12);
+}
+
+.aat-areas-pro-orb-2 {
+	bottom: -100px;
+	right: -80px;
+	width: 420px;
+	height: 420px;
+	background: rgba(40, 40, 40, 0.05);
+}
+
+.aat-areas-pro-map {
+	position: absolute;
+	top: 50%;
+	right: -40px;
+	width: 520px;
+	height: 520px;
+	transform: translateY(-50%);
+	opacity: 0.04;
+	background:
+		radial-gradient(circle at 30% 40%, var(--aat-primary) 0%, transparent 55%),
+		radial-gradient(circle at 70% 60%, var(--aat-secondary) 0%, transparent 50%);
+	border-radius: 50%;
+}
+
+.aat-areas-pro .aat-container {
+	position: relative;
+	z-index: 1;
+}
+
+.aat-areas-pro-header {
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.8fr);
+	gap: 40px;
+	align-items: end;
+	margin-bottom: 48px;
+}
+
+.aat-areas-pro-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 16px;
+	padding: 6px 14px 6px 8px;
+	border-radius: 999px;
+	background: rgba(245, 133, 59, 0.1);
+	border: 1px solid rgba(245, 133, 59, 0.22);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--aat-primary-dark);
+}
+
+.aat-areas-pro-tag::before {
+	content: '';
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--aat-primary);
+	box-shadow: 0 0 0 4px rgba(245, 133, 59, 0.2);
+}
+
+.aat-areas-pro-title-light,
+.aat-areas-pro-title-accent {
+	display: block;
+	font-family: var(--aat-font-heading);
+	font-size: clamp(2rem, 4.2vw, 3.1rem);
+	font-weight: 800;
+	line-height: 1.06;
+	letter-spacing: -0.035em;
+}
+
+.aat-areas-pro-title-light {
+	color: var(--aat-secondary);
+}
+
+.aat-areas-pro-title-accent {
+	background: linear-gradient(135deg, var(--aat-primary) 0%, #e06a20 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.aat-areas-pro-lead {
+	max-width: 620px;
+	margin: 16px 0 28px;
+	font-size: 16px;
+	line-height: 1.8;
+	color: var(--aat-gray-600);
+}
+
+.aat-areas-pro-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.aat-areas-pro-actions .aat-btn-primary {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.aat-areas-pro-actions .aat-btn-primary .aat-icon {
+	transition: transform 0.3s ease;
+}
+
+.aat-areas-pro-actions .aat-btn-primary:hover .aat-icon {
+	transform: translateX(4px);
+}
+
+.aat-areas-pro-stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px;
+}
+
+.aat-areas-pro-stat {
+	padding: 22px 18px;
+	border-radius: var(--aat-radius-lg);
+	background: var(--aat-white);
+	border: 1px solid var(--aat-gray-100);
+	box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+	text-align: center;
+	transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.aat-areas-pro-stat:hover {
+	transform: translateY(-4px);
+	border-color: rgba(245, 133, 59, 0.35);
+	box-shadow: 0 16px 40px rgba(245, 133, 59, 0.12);
+}
+
+.aat-areas-pro-stat strong {
+	display: block;
+	font-family: var(--aat-font-heading);
+	font-size: clamp(1.5rem, 2.5vw, 1.85rem);
+	font-weight: 800;
+	line-height: 1;
+	color: var(--aat-primary);
+}
+
+.aat-areas-pro-stat span {
+	display: block;
+	margin-top: 8px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--aat-gray-500);
+}
+
+.aat-areas-pro-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.aat-areas-pro-group {
+	position: relative;
+	overflow: hidden;
+	padding: 24px;
+	border-radius: var(--aat-radius-lg);
+	background: var(--aat-white);
+	border: 1px solid var(--aat-gray-100);
+	box-shadow: 0 10px 36px rgba(0, 0, 0, 0.04);
+	transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.aat-areas-pro-group:hover {
+	transform: translateY(-6px);
+	border-color: rgba(245, 133, 59, 0.28);
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+}
+
+.aat-areas-pro-group:nth-child(4),
+.aat-areas-pro-group:nth-child(5) {
+	grid-column: span 1;
+}
+
+.aat-areas-pro-group-head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 18px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid var(--aat-gray-100);
+}
+
+.aat-areas-pro-group-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 42px;
+	height: 42px;
+	border-radius: 12px;
+	background: linear-gradient(135deg, rgba(245, 133, 59, 0.14) 0%, rgba(245, 133, 59, 0.06) 100%);
+	color: var(--aat-primary);
+	transition: transform 0.35s ease, background 0.35s ease;
+}
+
+.aat-areas-pro-group:hover .aat-areas-pro-group-icon {
+	transform: scale(1.08) rotate(-4deg);
+	background: linear-gradient(135deg, var(--aat-primary) 0%, #ffb86a 100%);
+	color: var(--aat-white);
+}
+
+.aat-areas-pro-group-head h3 {
+	margin: 0;
+	font-family: var(--aat-font-heading);
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--aat-secondary);
+}
+
+.aat-areas-pro-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.aat-areas-pro-tags .aat-areas-pro-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 14px;
+	border-radius: 999px;
+	background: var(--aat-gray-50);
+	border: 1px solid var(--aat-gray-100);
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--aat-secondary);
+	text-decoration: none;
+	transition: all 0.3s ease;
+}
+
+.aat-areas-pro-tags .aat-areas-pro-tag .aat-icon {
+	color: var(--aat-primary);
+	transition: color 0.3s ease;
+}
+
+.aat-areas-pro-tags .aat-areas-pro-tag:hover {
+	background: var(--aat-secondary);
+	border-color: var(--aat-secondary);
+	color: var(--aat-white);
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(40, 40, 40, 0.15);
+}
+
+.aat-areas-pro-tags .aat-areas-pro-tag:hover .aat-icon {
+	color: var(--aat-primary);
+}
+
+.aat-areas-pro-shine {
+	position: absolute;
+	top: 0;
+	left: -120%;
+	width: 60%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+	transform: skewX(-18deg);
+	transition: left 0.7s ease;
+	pointer-events: none;
+}
+
+.aat-areas-pro-group:hover .aat-areas-pro-shine {
+	left: 140%;
+}
+
+.aat-areas-pro-banner {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	margin-top: 28px;
+	padding: 28px 32px;
+	border-radius: var(--aat-radius-lg);
+	background: linear-gradient(135deg, var(--aat-secondary) 0%, #1a1a1a 100%);
+	color: rgba(255, 255, 255, 0.88);
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+
+.aat-areas-pro-banner-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 56px;
+	height: 56px;
+	border-radius: 16px;
+	background: rgba(245, 133, 59, 0.18);
+	color: var(--aat-primary);
+}
+
+.aat-areas-pro-banner-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.aat-areas-pro-banner-text strong {
+	display: block;
+	font-family: var(--aat-font-heading);
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--aat-white);
+}
+
+.aat-areas-pro-banner-text p {
+	margin: 6px 0 0;
+	font-size: 14px;
+	line-height: 1.7;
+	color: rgba(255, 255, 255, 0.72);
+}
+
+.aat-areas-pro-banner .aat-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+	.aat-areas-pro-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 900px) {
+	.aat-areas-pro-header {
+		grid-template-columns: 1fr;
+		gap: 28px;
+	}
+
+	.aat-areas-pro-stats {
+		max-width: 480px;
+	}
+}
+
+@media (max-width: 768px) {
+	.aat-areas-pro-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.aat-areas-pro-banner {
+		flex-direction: column;
+		align-items: flex-start;
+		padding: 24px;
+	}
+
+	.aat-areas-pro-banner .aat-btn {
+		width: 100%;
+		justify-content: center;
+	}
+}
+
+@media (max-width: 520px) {
+	.aat-areas-pro-stats {
+		grid-template-columns: 1fr;
+	}
+
+	.aat-areas-pro-actions {
+		flex-direction: column;
+	}
+
+	.aat-areas-pro-actions .aat-btn {
+		width: 100%;
+		justify-content: center;
+	}
+}

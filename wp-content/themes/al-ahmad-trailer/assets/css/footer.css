@@ -1,0 +1,397 @@
+/**
+ * Premium footer – animations, transitions and effects.
+ */
+
+.aat-footer-pro {
+	position: relative;
+	overflow: hidden;
+	color: rgba(255, 255, 255, 0.72);
+	background: linear-gradient(165deg, #1a1a1a 0%, #141414 48%, #1f1f1f 100%);
+}
+
+.aat-footer-pro-bg {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.aat-footer-pro-orb {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(90px);
+	opacity: 0.45;
+}
+
+.aat-footer-pro-orb-1 {
+	top: -80px;
+	right: -60px;
+	width: 380px;
+	height: 380px;
+	background: rgba(245, 133, 59, 0.14);
+	animation: aatFooterOrb 8s ease-in-out infinite alternate;
+}
+
+.aat-footer-pro-orb-2 {
+	bottom: -100px;
+	left: -80px;
+	width: 420px;
+	height: 420px;
+	background: rgba(245, 133, 59, 0.06);
+	animation: aatFooterOrb 10s ease-in-out infinite alternate-reverse;
+}
+
+.aat-footer-pro-grid-lines {
+	position: absolute;
+	inset: 0;
+	opacity: 0.08;
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+	background-size: 56px 56px;
+	mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, transparent 100%);
+}
+
+@keyframes aatFooterOrb {
+	from { transform: translate(0, 0) scale(1); }
+	to { transform: translate(20px, -15px) scale(1.08); }
+}
+
+.aat-footer-pro-main {
+	position: relative;
+	z-index: 1;
+	padding: clamp(56px, 7vw, 80px) 0 clamp(40px, 5vw, 56px);
+}
+
+.aat-footer-pro-grid {
+	display: grid;
+	grid-template-columns: 1.45fr 0.85fr 0.95fr 1.15fr;
+	gap: clamp(28px, 4vw, 48px);
+}
+
+.aat-footer-pro .aat-logo-primary {
+	color: var(--aat-white);
+}
+
+.aat-footer-pro .aat-logo-secondary {
+	color: rgba(255, 255, 255, 0.5);
+}
+
+.aat-footer-pro .aat-logo-mark {
+	background: linear-gradient(145deg, #2a2a2a 0%, #3a3a3a 100%);
+	transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.aat-footer-pro-logo:hover .aat-logo-mark {
+	transform: rotate(-6deg) scale(1.05);
+	box-shadow: 0 8px 24px rgba(245, 133, 59, 0.2);
+}
+
+.aat-footer-pro-logo {
+	display: inline-flex;
+	text-decoration: none;
+	margin-bottom: 18px;
+}
+
+.aat-footer-pro-tagline {
+	margin: 0 0 22px;
+	font-size: 14px;
+	line-height: 1.8;
+	color: rgba(255, 255, 255, 0.58);
+	max-width: 340px;
+}
+
+.aat-footer-pro-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.aat-footer-pro-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 12px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	font-size: 11px;
+	font-weight: 600;
+	color: rgba(255, 255, 255, 0.72);
+	transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+
+.aat-footer-pro-badge .aat-icon {
+	color: var(--aat-primary);
+}
+
+.aat-footer-pro-badge:hover {
+	border-color: rgba(245, 133, 59, 0.35);
+	background: rgba(245, 133, 59, 0.08);
+	transform: translateY(-2px);
+}
+
+.aat-footer-pro-heading {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 22px;
+	font-family: var(--aat-font-heading);
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--aat-white);
+}
+
+.aat-footer-pro-heading-line {
+	width: 24px;
+	height: 2px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, var(--aat-primary), transparent);
+}
+
+.aat-footer-pro-links {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.aat-footer-pro-links li {
+	padding: 0;
+}
+
+.aat-footer-pro-links a {
+	display: inline-flex;
+	align-items: center;
+	padding: 9px 0;
+	font-size: 14px;
+	font-weight: 500;
+	color: rgba(255, 255, 255, 0.62);
+	text-decoration: none;
+	position: relative;
+	transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.aat-footer-pro-links a::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	bottom: 6px;
+	width: 0;
+	height: 1px;
+	background: var(--aat-primary);
+	transition: width 0.35s ease;
+}
+
+.aat-footer-pro-links a:hover {
+	color: var(--aat-white);
+	transform: translateX(4px);
+}
+
+.aat-footer-pro-links a:hover::before {
+	width: 18px;
+}
+
+.aat-footer-pro-contact {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: grid;
+	gap: 12px;
+}
+
+.aat-footer-pro-contact-item {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 14px 16px;
+	border-radius: var(--aat-radius-md);
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(255, 255, 255, 0.06);
+	transition: border-color 0.35s ease, background 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.aat-footer-pro-contact-item:hover {
+	background: rgba(255, 255, 255, 0.05);
+	border-color: rgba(245, 133, 59, 0.3);
+	transform: translateX(4px);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.aat-footer-pro-contact-icon {
+	display: grid;
+	place-items: center;
+	flex-shrink: 0;
+	width: 38px;
+	height: 38px;
+	border-radius: 12px;
+	background: rgba(245, 133, 59, 0.12);
+	color: var(--aat-primary);
+	line-height: 0;
+	transition: transform 0.35s ease, background 0.35s ease;
+}
+
+.aat-footer-pro-contact-icon .aat-icon {
+	display: block;
+	width: 18px;
+	height: 18px;
+}
+
+.aat-footer-pro-contact-icon-wa {
+	background: rgba(18, 140, 126, 0.14);
+	color: #25d366;
+}
+
+.aat-footer-pro-contact-item:hover .aat-footer-pro-contact-icon {
+	transform: scale(1.08);
+	background: rgba(245, 133, 59, 0.2);
+}
+
+.aat-footer-pro-contact-item:hover .aat-footer-pro-contact-icon-wa {
+	background: rgba(18, 140, 126, 0.22);
+}
+
+.aat-footer-pro-contact-item strong {
+	display: block;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.45);
+	margin-bottom: 3px;
+}
+
+.aat-footer-pro-contact-item span,
+.aat-footer-pro-contact-item a {
+	font-size: 14px;
+	font-weight: 500;
+	color: rgba(255, 255, 255, 0.78);
+	text-decoration: none;
+	line-height: 1.5;
+	word-break: break-word;
+	transition: color 0.3s ease;
+}
+
+.aat-footer-pro-contact-item a:hover {
+	color: var(--aat-primary);
+}
+
+.aat-footer-pro-bottom {
+	position: relative;
+	z-index: 1;
+	background: #0d0d0d;
+	border-top: 1px solid rgba(255, 255, 255, 0.06);
+	padding: 20px 0;
+}
+
+.aat-footer-pro-bottom-inner {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+
+.aat-footer-pro-bottom p {
+	margin: 0;
+	font-size: 13px;
+	color: rgba(255, 255, 255, 0.42);
+}
+
+/* Floating WhatsApp */
+.aat-float-whatsapp {
+	position: fixed;
+	bottom: 24px;
+	right: 24px;
+	width: 56px;
+	height: 56px;
+	background: #128c7e;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--aat-white);
+	box-shadow: 0 8px 28px rgba(18, 140, 126, 0.4);
+	z-index: 999;
+	transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.aat-float-whatsapp:hover {
+	transform: scale(1.1);
+	box-shadow: 0 12px 36px rgba(18, 140, 126, 0.5);
+	color: var(--aat-white);
+}
+
+.aat-float-whatsapp-pulse {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background: rgba(18, 140, 126, 0.45);
+	animation: aatWaPulse 2s ease-out infinite;
+	pointer-events: none;
+}
+
+@keyframes aatWaPulse {
+	0% { transform: scale(1); opacity: 0.6; }
+	100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Back to top */
+.aat-back-top {
+	position: fixed;
+	bottom: 92px;
+	right: 24px;
+	width: 44px;
+	height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 14px;
+	background: rgba(26, 26, 26, 0.92);
+	color: var(--aat-white);
+	cursor: pointer;
+	z-index: 998;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(12px);
+	transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.35s ease, background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+	backdrop-filter: blur(8px);
+}
+
+.aat-back-top.visible {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+.aat-back-top:hover {
+	background: var(--aat-primary);
+	border-color: var(--aat-primary);
+	color: var(--aat-white);
+	transform: translateY(-3px);
+}
+
+@media (max-width: 1024px) {
+	.aat-footer-pro-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 768px) {
+	.aat-footer-pro-grid {
+		grid-template-columns: 1fr;
+		gap: 36px;
+	}
+}
+
+@media (max-width: 520px) {
+	.aat-back-top {
+		bottom: 88px;
+		right: 16px;
+	}
+
+	.aat-float-whatsapp {
+		right: 16px;
+		bottom: 20px;
+	}
+}

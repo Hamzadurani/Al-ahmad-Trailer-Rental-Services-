@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 900" width="1920" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a1a"/>
+      <stop offset="100%" style="stop-color:#3d3d3d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F5853B"/>
+      <stop offset="100%" style="stop-color:#e07025"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="900" fill="url(#sky)"/>
+  <rect y="650" width="1920" height="250" fill="#2a2a2a"/>
+  <rect y="640" width="1920" height="20" fill="#444"/>
+  <line x1="0" y1="700" x2="1920" y2="700" stroke="#F5853B" stroke-width="3" stroke-dasharray="40,30" opacity="0.5"/>
+  <!-- Flatbed Trailer -->
+  <rect x="400" y="480" width="900" height="30" rx="4" fill="#555"/>
+  <rect x="450" y="420" width="800" height="60" rx="4" fill="url(#orange)" opacity="0.9"/>
+  <rect x="500" y="380" width="700" height="40" rx="2" fill="#666"/>
+  <!-- Crane arm -->
+  <rect x="1200" y="200" width="20" height="280" fill="#F5853B"/>
+  <rect x="1100" y="200" width="120" height="16" fill="#F5853B" transform="rotate(-30 1220 208)"/>
+  <circle cx="1220" cy="480" r="40" fill="#333" stroke="#F5853B" stroke-width="4"/>
+  <circle cx="1350" cy="510" r="35" fill="#333" stroke="#555" stroke-width="3"/>
+  <circle cx="550" cy="510" r="35" fill="#333" stroke="#555" stroke-width="3"/>
+  <!-- Industrial elements -->
+  <rect x="100" y="300" width="150" height="200" fill="#333" opacity="0.6"/>
+  <rect x="1600" y="350" width="200" height="150" fill="#333" opacity="0.5"/>
+  <text x="960" y="800" text-anchor="middle" fill="#F5853B" font-family="Arial,sans-serif" font-size="28" font-weight="bold" opacity="0.3">AL AHMAD TRAILER RENTAL SERVICES</text>
+</svg>

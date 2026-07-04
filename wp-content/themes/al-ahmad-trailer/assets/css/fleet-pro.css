@@ -1,0 +1,595 @@
+/**
+ * Premium Our Fleet – luxury catalog cards.
+ */
+
+.aat-fleet-pro {
+	position: relative;
+	overflow: hidden;
+	background: #fafbfc;
+	padding: clamp(80px, 9vw, 120px) 0;
+}
+
+.aat-fleet-pro-bg {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+.aat-fleet-pro-orb {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(80px);
+	opacity: 0.45;
+}
+
+.aat-fleet-pro-orb-1 {
+	top: -80px;
+	right: -60px;
+	width: 420px;
+	height: 420px;
+	background: rgba(245, 133, 59, 0.18);
+}
+
+.aat-fleet-pro-orb-2 {
+	bottom: -120px;
+	left: -80px;
+	width: 500px;
+	height: 500px;
+	background: rgba(45, 74, 111, 0.08);
+}
+
+.aat-fleet-pro-mesh {
+	position: absolute;
+	inset: 0;
+	opacity: 0.35;
+	background-image:
+		radial-gradient(circle at 1px 1px, rgba(40, 40, 40, 0.04) 1px, transparent 0);
+	background-size: 32px 32px;
+	mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, transparent 90%);
+}
+
+.aat-fleet-pro .aat-container {
+	position: relative;
+	z-index: 1;
+}
+
+.aat-fleet-pro-top {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+	gap: 48px 64px;
+	align-items: end;
+	margin-bottom: 40px;
+}
+
+.aat-fleet-pro-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 16px;
+	padding: 6px 14px 6px 8px;
+	border-radius: 999px;
+	background: var(--aat-white);
+	border: 1px solid var(--aat-gray-100);
+	box-shadow: 0 2px 12px rgba(40, 40, 40, 0.04);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--aat-primary);
+}
+
+.aat-fleet-pro-tag::before {
+	content: '';
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--aat-primary);
+	box-shadow: 0 0 0 4px rgba(245, 133, 59, 0.2);
+}
+
+.aat-fleet-pro-title-dark,
+.aat-fleet-pro-title-accent {
+	display: block;
+	font-family: var(--aat-font-heading);
+	font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+	font-weight: 800;
+	line-height: 1.05;
+	letter-spacing: -0.035em;
+}
+
+.aat-fleet-pro-title-dark {
+	color: var(--aat-secondary);
+}
+
+.aat-fleet-pro-title-accent {
+	background: linear-gradient(135deg, var(--aat-primary) 0%, #e06a20 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.aat-fleet-pro-lead {
+	margin: 0;
+	max-width: 440px;
+	font-size: 16px;
+	line-height: 1.8;
+	color: var(--aat-gray-600);
+}
+
+.aat-fleet-pro-filters-wrap {
+	margin-bottom: 40px;
+}
+
+.aat-fleet-pro-filters {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	padding: 6px;
+	background: rgba(255, 255, 255, 0.85);
+	backdrop-filter: blur(12px);
+	border-radius: 16px;
+	box-shadow: 0 8px 40px rgba(40, 40, 40, 0.07);
+	border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.aat-fleet-pro-filter {
+	appearance: none;
+	border: 0;
+	background: transparent;
+	padding: 12px 24px;
+	border-radius: 12px;
+	font-family: var(--aat-font);
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--aat-gray-600);
+	cursor: pointer;
+	transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aat-fleet-pro-filter:hover {
+	color: var(--aat-secondary);
+	background: rgba(40, 40, 40, 0.04);
+}
+
+.aat-fleet-pro-filter.is-active {
+	background: linear-gradient(135deg, var(--aat-primary) 0%, #e8732f 100%);
+	color: var(--aat-white);
+	box-shadow: 0 8px 24px rgba(245, 133, 59, 0.35);
+}
+
+.aat-fleet-pro-grid-cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 28px;
+}
+
+/* Card type accents */
+.aat-fleet-pro-card[data-type="trailer"] {
+	--fc-accent: #f5853b;
+	--fc-accent-rgb: 245, 133, 59;
+}
+
+.aat-fleet-pro-card[data-type="crane"] {
+	--fc-accent: #3d5a80;
+	--fc-accent-rgb: 61, 90, 128;
+}
+
+.aat-fleet-pro-card[data-type="pickup"] {
+	--fc-accent: #0d9488;
+	--fc-accent-rgb: 13, 148, 136;
+}
+
+.aat-fleet-pro-card {
+	transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.aat-fleet-pro-card.is-filter-hidden {
+	display: none;
+}
+
+.aat-fleet-pro-card.is-filter-visible {
+	animation: aatFleetReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--fleet-delay, 0ms) both;
+}
+
+.aat-fleet-pro-card-inner {
+	position: relative;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	background: var(--aat-white);
+	border-radius: 22px;
+	overflow: hidden;
+	border: 1px solid rgba(40, 40, 40, 0.06);
+	box-shadow:
+		0 4px 6px rgba(40, 40, 40, 0.02),
+		0 16px 40px rgba(40, 40, 40, 0.06);
+	transition:
+		transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.5s ease,
+		border-color 0.4s ease;
+}
+
+.aat-fleet-pro-card-inner::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 22px;
+	padding: 1px;
+	background: linear-gradient(145deg, rgba(var(--fc-accent-rgb), 0.35), transparent 50%, rgba(var(--fc-accent-rgb), 0.1));
+	mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	mask-composite: exclude;
+	-webkit-mask-composite: xor;
+	opacity: 0;
+	transition: opacity 0.4s ease;
+	pointer-events: none;
+}
+
+.aat-fleet-pro-card:hover .aat-fleet-pro-card-inner {
+	transform: translateY(-12px);
+	box-shadow:
+		0 8px 16px rgba(40, 40, 40, 0.04),
+		0 32px 64px rgba(40, 40, 40, 0.12);
+	border-color: rgba(var(--fc-accent-rgb), 0.2);
+}
+
+.aat-fleet-pro-card:hover .aat-fleet-pro-card-inner::after {
+	opacity: 1;
+}
+
+/* Visual / image area – clean, no backdrop */
+.aat-fleet-pro-visual {
+	position: relative;
+	padding: 20px 20px 0;
+	min-height: 210px;
+	background: transparent;
+	overflow: visible;
+}
+
+.aat-fleet-pro-chip {
+	position: relative;
+	z-index: 2;
+	display: inline-flex;
+	padding: 6px 14px;
+	border-radius: 999px;
+	background: var(--aat-white);
+	border: 1px solid rgba(var(--fc-accent-rgb), 0.15);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--fc-accent);
+	box-shadow: 0 4px 12px rgba(40, 40, 40, 0.06);
+}
+
+.aat-fleet-pro-image-wrap {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 180px;
+	padding: 8px 8px 24px;
+	background: transparent;
+}
+
+.aat-fleet-pro-image-wrap img {
+	width: 100%;
+	max-height: 180px;
+	object-fit: contain;
+	object-position: center;
+	background: transparent;
+	transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Slightly larger photos that looked too small — balanced, no crop */
+.aat-fleet-pro-image-wrap--zoom {
+	min-height: 188px;
+	padding: 10px 10px 22px;
+	overflow: visible;
+}
+
+.aat-fleet-pro-image-wrap--zoom .aat-fleet-pro-image--zoom {
+	width: 100%;
+	max-height: 192px;
+	height: auto;
+	min-height: 0;
+	object-fit: contain;
+	object-position: center;
+	transform: scale(1.06);
+}
+
+.aat-fleet-pro-card:hover .aat-fleet-pro-image-wrap--zoom .aat-fleet-pro-image--zoom {
+	transform: scale(1.1) translateY(-4px);
+}
+
+.aat-fleet-pro-card:hover .aat-fleet-pro-image-wrap img:not(.aat-fleet-pro-image--zoom) {
+	transform: scale(1.08) translateY(-6px);
+}
+
+/* Transparent crane PNGs — no blend hack needed */
+.aat-fleet-pro-image-wrap--no-bg {
+	background: transparent;
+}
+
+.aat-fleet-pro-image--no-bg {
+	mix-blend-mode: normal;
+}
+
+.aat-fleet-pro-card:hover .aat-fleet-pro-image--no-bg:not(.aat-fleet-pro-image--zoom) {
+	transform: scale(1.08) translateY(-6px);
+}
+
+/* Content */
+.aat-fleet-pro-content {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	padding: 24px 24px 22px;
+}
+
+.aat-fleet-pro-head {
+	margin-bottom: 12px;
+}
+
+.aat-fleet-pro-title {
+	margin: 0 0 6px;
+	font-family: var(--aat-font-heading);
+	font-size: 1.2rem;
+	font-weight: 800;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+}
+
+.aat-fleet-pro-title a {
+	color: var(--aat-secondary);
+	transition: color 0.25s ease;
+}
+
+.aat-fleet-pro-title a:hover {
+	color: var(--fc-accent);
+}
+
+.aat-fleet-pro-loc {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	margin: 0;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--aat-gray-400);
+}
+
+.aat-fleet-pro-loc .aat-icon {
+	color: var(--fc-accent);
+	flex-shrink: 0;
+}
+
+.aat-fleet-pro-desc {
+	margin: 0 0 18px;
+	font-size: 13px;
+	line-height: 1.7;
+	color: var(--aat-gray-600);
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+/* Spec grid */
+.aat-fleet-pro-spec-grid {
+	list-style: none;
+	margin: 0 0 20px;
+	padding: 0;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+}
+
+.aat-fleet-pro-spec {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 12px;
+	background: linear-gradient(135deg, rgba(var(--fc-accent-rgb), 0.04) 0%, rgba(var(--fc-accent-rgb), 0.01) 100%);
+	border: 1px solid rgba(var(--fc-accent-rgb), 0.08);
+	border-radius: 12px;
+	transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.aat-fleet-pro-card:hover .aat-fleet-pro-spec {
+	border-color: rgba(var(--fc-accent-rgb), 0.15);
+}
+
+.aat-fleet-pro-spec-icon {
+	flex-shrink: 0;
+	width: 34px;
+	height: 34px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 10px;
+	background: var(--aat-white);
+	color: var(--fc-accent);
+	box-shadow: 0 2px 8px rgba(40, 40, 40, 0.06);
+}
+
+.aat-fleet-pro-spec-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.aat-fleet-pro-spec-label {
+	font-size: 10px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--aat-gray-400);
+	line-height: 1.2;
+}
+
+.aat-fleet-pro-spec-value {
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--aat-secondary);
+	line-height: 1.35;
+}
+
+/* Footer CTAs */
+.aat-fleet-pro-foot {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-top: auto;
+	padding-top: 4px;
+}
+
+.aat-fleet-pro-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 14px 18px;
+	border-radius: 12px;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1;
+	transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aat-fleet-pro-btn-primary {
+	position: relative;
+	overflow: hidden;
+	background: linear-gradient(135deg, var(--aat-primary) 0%, var(--aat-primary-dark) 100%);
+	color: var(--aat-white);
+	box-shadow: 0 8px 24px rgba(245, 133, 59, 0.32);
+}
+
+.aat-fleet-pro-btn-primary::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.22) 50%, transparent 60%);
+	transform: translateX(-100%);
+	transition: transform 0.6s ease;
+}
+
+.aat-fleet-pro-btn-primary:hover::before {
+	transform: translateX(100%);
+}
+
+.aat-fleet-pro-btn-primary .aat-icon {
+	transition: transform 0.3s ease;
+}
+
+.aat-fleet-pro-btn-primary:hover {
+	transform: translateY(-2px);
+	background: linear-gradient(135deg, var(--aat-primary-dark) 0%, #c4621a 100%);
+	box-shadow: 0 12px 32px rgba(245, 133, 59, 0.4);
+	color: var(--aat-white);
+}
+
+.aat-fleet-pro-btn-primary:hover .aat-icon {
+	transform: translateX(3px);
+}
+
+.aat-fleet-pro-btn-wa {
+	width: 100%;
+	background: #25d366;
+	color: var(--aat-white);
+	border: none;
+	box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
+}
+
+.aat-fleet-pro-btn-wa:hover {
+	background: #1ebe57;
+	border-color: transparent;
+	color: var(--aat-white);
+	transform: translateY(-2px);
+	box-shadow: 0 12px 28px rgba(37, 211, 102, 0.38);
+}
+
+.aat-fleet-pro-empty {
+	margin: 32px 0 0;
+	text-align: center;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--aat-gray-600);
+}
+
+.aat-fleet-pro-empty.aat-hidden {
+	display: none;
+}
+
+@keyframes aatFleetReveal {
+	from {
+		opacity: 0;
+		transform: translateY(28px) scale(0.96);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (max-width: 1100px) {
+	.aat-fleet-pro-grid-cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 22px;
+	}
+}
+
+@media (max-width: 900px) {
+	.aat-fleet-pro-top {
+		grid-template-columns: 1fr;
+		gap: 20px;
+	}
+
+	.aat-fleet-pro-lead {
+		max-width: none;
+	}
+
+	.aat-fleet-pro-filters {
+		display: flex;
+		width: 100%;
+	}
+}
+@media (max-width: 640px) {
+	.aat-fleet-pro-filter {
+		flex: 1 1 calc(50% - 6px);
+		text-align: center;
+		padding: 11px 14px;
+		font-size: 13px;
+	}
+
+	.aat-fleet-pro-grid-cards {
+		grid-template-columns: 1fr;
+		max-width: 400px;
+		margin: 0 auto;
+	}
+
+	.aat-fleet-pro-spec-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.aat-fleet-pro-visual {
+		min-height: 200px;
+	}
+
+	.aat-fleet-pro-image-wrap img {
+		max-height: 150px;
+	}
+}
+
+@media (hover: none) {
+	.aat-fleet-pro-card:hover .aat-fleet-pro-card-inner {
+		transform: none;
+	}
+
+	.aat-fleet-pro-card:hover .aat-fleet-pro-image-wrap img {
+		transform: none;
+	}
+}
